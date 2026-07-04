@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="3">
+
+    <title>Semáforo IoT</title>
+
+    <style>
+        #pagina {
+            margin: 0;
+            padding: 30px;
+            background-color: #10151d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        #titulo {
+            color: #5fd3ff;
+            text-align: center;
+        }
+
+        #subtitulo {
+            text-align: center;
+            color: #dce8f2;
+        }
+
+        #panel {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #18212c;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        #estado {
+            font-size: 30px;
+            font-weight: bold;
+            color: #7ef0a5;
+        }
+
+        #botones {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px;
+        }
+
+        #normal {
+            padding: 15px 25px;
+            background-color: #1fa84f;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        #advertencia {
+            padding: 15px 25px;
+            background-color: #d6a900;
+            color: black;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        #alerta {
+            padding: 15px 25px;
+            background-color: #c83232;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        #apagado {
+            padding: 15px 25px;
+            background-color: #555555;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        #terminal {
+            max-width: 900px;
+            min-height: 220px;
+            margin: 25px auto;
+            padding: 20px;
+            background-color: #05080d;
+            color: #7ef0a5;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 16px;
+        }
+
+        #supabase {
+            max-width: 900px;
+            min-height: 180px;
+            margin: 25px auto;
+            padding: 20px;
+            background-color: #0d1117;
+            color: #ffdd7e;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        #nota {
+            text-align: center;
+            color: #aebdca;
+        }
+    </style>
+</head>
+
+<body id="pagina">
+
+    <h1 id="titulo">Sistema IoT de Semáforo Inteligente</h1>
+
+    <h2 id="subtitulo">Diego Alonso Núñez Falcon</h2>
+
+    <div id="panel">
+        <p>Estado actual reportado por ESP32:</p>
+        <p id="estado">{{ estado }}</p>
+
+        <div id="botones">
+            <a id="normal" href="{{ url_for('control', estado='NORMAL') }}">NORMAL</a>
+            <a id="advertencia" href="{{ url_for('control', estado='ADVERTENCIA') }}">ADVERTENCIA</a>
+            <a id="alerta" href="{{ url_for('control', estado='ALERTA') }}">ALERTA</a>
+            <a id="apagado" href="{{ url_for('control', estado='APAGADO') }}">APAGADO</a>
+        </div>
+    </div>
+
+    <h2 id="subtitulo">Monitor estilo terminal</h2>
+    <pre id="terminal">{{ monitor }}</pre>
+
+    <h2 id="subtitulo">Últimos registros en Supabase</h2>
+    <pre id="supabase">{{ supabase }}</pre>
+
+    <p id="nota">
+        Sistema desarrollado con Flask, MQTT, ESP32 y Supabase. Sin JavaScript.
+    </p>
+
+</body>
+</html>
